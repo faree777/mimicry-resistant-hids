@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much of the Conclusion Is in the Benchmark? · Research Projects</title>
+<meta name="description" content="Research project: How Much of the Conclusion Is in the Benchmark?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body style="--accent:var(--ink-b)">
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="../">← All projects</a>
+  <nav></nav>
+</div></div>
+<div class="container hero">
+  <p class="kicker">Project 08</p>
+  <h1>How Much of the Conclusion Is in the Benchmark?</h1>
+  <p class="lede">A mimicry replication, and a factorial over evaluation-protocol choices.</p>
+  
+  <div class="downloads"><a class="dl-btn" href="report.pdf">Full report (PDF)</a><a class="dl-btn" href="architecture.pdf">Architecture diagram (PDF)</a><a class="dl-btn" href="README.md">Raw README (Markdown)</a></div>
+</div><div class="container content"><p>Two strands about measurement. One builds auto-generated access-control exercises and finds that almost all the diagnostic power sits in a quarter of the items. The other holds the detectors fixed and varies only the benchmark, and finds that the benchmark picks the winner.</p>
+<p><img src="architecture.png" alt="Architecture diagram" loading="lazy"></p>
+<h3 id="1-auto-generated-access-control-exercises">1. Auto-generated access-control exercises</h3>
+<p>UNIX permission reasoning is a classic stumbling block, above all the directory execute bit: you need <code>x</code> on every directory along a path, and students reason only about the file's own mode. Instructors hand-write a handful of exercises, so students run out of practice exactly where they need most.</p>
+<p>Generating them is harder than it sounds. A generated problem has to be solvable with a verified unique answer, non-trivial, and of known difficulty so it can be sequenced.</p>
+<p><strong>240 problems generated and verified against a reference permission solver</strong>, including full path resolution. Answers are balanced <strong>120 allow / 120 deny</strong>, so a student who always guesses one label scores 50%. <strong>28% are directory-execute traps</strong>: the file itself is readable, but the path is not traversable.</p>
+<p>The discrimination result is the one worth having:</p>
+<div class="table-wrap"><table><thead><tr><th>item type</th><th>concept-holding student</th><th>concept-missing student</th><th>gap</th></tr></thead><tbody><tr><td><strong>trap items</strong></td><td><strong>0.964</strong></td><td><strong>0.042</strong></td><td><strong>0.922</strong></td></tr><tr><td>ordinary items</td><td>—</td><td>—</td><td><strong>0.006</strong></td></tr></tbody></table></div>
+<p>Ordinary problems separate the two students by 0.006, which is nothing. Nearly all the diagnostic power of the whole bank sits in the 28% of items that are traps. For a generator that is an actionable design rule: generate for the trap condition deliberately rather than hoping it appears.</p>
+<p><img src="figure_tutor.png" alt="Item discrimination" loading="lazy"></p>
+<h3 id="2-evaluation-protocol-as-a-free-parameter">2. Evaluation protocol as a free parameter</h3>
+<p>The second strand holds the detectors, the attack generator and the 5% false-positive budget <strong>fixed</strong>, and runs a 2⁴ factorial over benchmark construction choices instead.</p>
+<p>The same n-gram detector scores anywhere from <strong>0.074 to 1.000</strong>, a <strong>13×</strong> swing produced entirely by benchmark design, and the winning detector changes with it.</p>
+<p>Two decisions account for nearly all of it, and they <strong>cancel</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th>decision</th><th>effect on detection</th></tr></thead><tbody><tr><td>realistic benign variability</td><td><strong>−0.462</strong></td></tr><tr><td>random padding in attack traces</td><td><strong>+0.429</strong></td></tr></tbody></table></div>
+<p>A benchmark that makes both choices reports roughly 0.96 to 0.99 and looks entirely healthy, because the two errors hide each other. That is the uncomfortable part: the failure mode is not a benchmark that looks broken, it is a benchmark that looks fine.</p>
+<h3 id="honest-positioning">Honest positioning</h3>
+<p><strong>The mimicry result is a replication, not a new result.</strong> It reproduces <a href="https://www.seclab.cs.sunysb.edu/seclab/pubs/mimicry.pdf" target="_blank" rel="noopener">Wagner and Soto (2002)</a> on synthetic traces, and the ordering-invariant defence is a variant of the one the original authors proposed. The value is in the construction trail: it took three attempts to build a benchmark that measured anything, because the first two reported 100% detection against an attack that was not actually mimicry. That debugging history is what produced the protocol factorial above, which is the part that is genuinely new here.</p>
+<h3 id="scope">Scope</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>traces</strong></td><td><strong>synthetic</strong>, generated from a process model, not real system calls</td></tr><tr><td><strong>students</strong></td><td>simulated as concept-holding against concept-missing responders</td></tr><tr><td><strong>replication</strong></td><td>5 seeds per configuration, CI-aware winner selection</td></tr><tr><td><strong>shows</strong></td><td>trap items carry the diagnostic load, and benchmark design can select the conclusion</td></tr><tr><td><strong>does not show</strong></td><td>real student performance, real attack traces, or that the ordering detector's invariance survives real data</td></tr></tbody></table></div>
+<h3 id="running-it">Running it</h3>
+<pre><code>pip install -r requirements.txt
+python experiment.py             # mimicry attack and the ordering invariant
+python experiment_tutor.py       # access-control exercise generator
+python experiment_protocol.py    # the 2^4 benchmark-design factorial</code></pre>
+<div class="table-wrap"><table><thead><tr><th>script</th><th>runtime</th><th>outputs</th></tr></thead><tbody><tr><td><code>experiment.py</code></td><td>~40 s</td><td><code>results.json</code>, <code>figure_hids.png</code></td></tr><tr><td><code>experiment_tutor.py</code></td><td>~30 s</td><td><code>results_tutor.json</code>, <code>figure_tutor.png</code></td></tr><tr><td><code>experiment_protocol.py</code></td><td>~3 min</td><td><code>results_protocol.json</code>, <code>figure_protocol.png</code></td></tr></tbody></table></div>
+<p>CPU only, no download.</p>
+<h3 id="full-write-up">Full write-up</h3>
+<p>The complete report, with the full factorial table, the generator's verification procedure and the three benchmark attempts, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_hids.png" alt="Hids" loading="lazy"><figcaption>Hids</figcaption></figure><figure class="fig-card"><img src="figure_protocol.png" alt="Protocol" loading="lazy"><figcaption>Protocol</figcaption></figure><figure class="fig-card"><img src="figure_tutor.png" alt="Tutor" loading="lazy"><figcaption>Tutor</figcaption></figure></div></div><footer><div class="container">
+  Nine research projects &middot; built as static pages from each project's README.
+</div></footer>
+</body>
+</html>

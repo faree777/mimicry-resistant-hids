@@ -1,0 +1,17 @@
+{
+  "n_problems": 240,
+  "allow_fraction": 0.5,
+  "trap_fraction": 0.2791666666666667,
+  "discrimination": {
+    "directory-x trap": [
+      0.9641791044776119,
+      0.041791044776119404
+    ],
+    "other problems": [
+      0.9560693641618497,
+      0.9502890173410404
+    ]
+  },
+  "difficulty_error_corr": 0.6623927588361751,
+  "distinct_signatures": 231
+}

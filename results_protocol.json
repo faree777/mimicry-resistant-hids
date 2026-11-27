@@ -1,0 +1,302 @@
+{
+  "rows": [
+    {
+      "config": {
+        "realistic_benign": false,
+        "exotic_vocab": false,
+        "random_padding": false,
+        "phase_splice": false
+      },
+      "n-gram": 1.0,
+      "ordering": 1.0,
+      "frequency": 0.14800000000000002,
+      "ci": {
+        "n-gram": 0.0,
+        "ordering": 0.0,
+        "frequency": 0.06658232798573507
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": false,
+        "exotic_vocab": false,
+        "random_padding": false,
+        "phase_splice": true
+      },
+      "n-gram": 1.0,
+      "ordering": 1.0,
+      "frequency": 0.14800000000000002,
+      "ci": {
+        "n-gram": 0.0,
+        "ordering": 0.0,
+        "frequency": 0.06658232798573507
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": false,
+        "exotic_vocab": false,
+        "random_padding": true,
+        "phase_splice": false
+      },
+      "n-gram": 1.0,
+      "ordering": 1.0,
+      "frequency": 0.564,
+      "ci": {
+        "n-gram": 0.0,
+        "ordering": 0.0,
+        "frequency": 0.09772521476057237
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": false,
+        "exotic_vocab": false,
+        "random_padding": true,
+        "phase_splice": true
+      },
+      "n-gram": 1.0,
+      "ordering": 1.0,
+      "frequency": 0.564,
+      "ci": {
+        "n-gram": 0.0,
+        "ordering": 0.0,
+        "frequency": 0.09772521476057237
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": false,
+        "exotic_vocab": true,
+        "random_padding": false,
+        "phase_splice": false
+      },
+      "n-gram": 1.0,
+      "ordering": 1.0,
+      "frequency": 0.12599999999999997,
+      "ci": {
+        "n-gram": 0.0,
+        "ordering": 0.0,
+        "frequency": 0.0348417221158771
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": false,
+        "exotic_vocab": true,
+        "random_padding": false,
+        "phase_splice": true
+      },
+      "n-gram": 1.0,
+      "ordering": 1.0,
+      "frequency": 0.12599999999999997,
+      "ci": {
+        "n-gram": 0.0,
+        "ordering": 0.0,
+        "frequency": 0.0348417221158771
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": false,
+        "exotic_vocab": true,
+        "random_padding": true,
+        "phase_splice": false
+      },
+      "n-gram": 1.0,
+      "ordering": 1.0,
+      "frequency": 0.532,
+      "ci": {
+        "n-gram": 0.0,
+        "ordering": 0.0,
+        "frequency": 0.08439387655511506
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": false,
+        "exotic_vocab": true,
+        "random_padding": true,
+        "phase_splice": true
+      },
+      "n-gram": 1.0,
+      "ordering": 1.0,
+      "frequency": 0.532,
+      "ci": {
+        "n-gram": 0.0,
+        "ordering": 0.0,
+        "frequency": 0.08439387655511506
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": true,
+        "exotic_vocab": false,
+        "random_padding": false,
+        "phase_splice": false
+      },
+      "n-gram": 0.07400000000000001,
+      "ordering": 1.0,
+      "frequency": 0.1,
+      "ci": {
+        "n-gram": 0.04231058496404888,
+        "ordering": 0.0,
+        "frequency": 0.020556653424134975
+      },
+      "winner": "ordering"
+    },
+    {
+      "config": {
+        "realistic_benign": true,
+        "exotic_vocab": false,
+        "random_padding": false,
+        "phase_splice": true
+      },
+      "n-gram": 0.07400000000000001,
+      "ordering": 1.0,
+      "frequency": 0.1,
+      "ci": {
+        "n-gram": 0.045798620066547856,
+        "ordering": 0.0,
+        "frequency": 0.020556653424134975
+      },
+      "winner": "ordering"
+    },
+    {
+      "config": {
+        "realistic_benign": true,
+        "exotic_vocab": false,
+        "random_padding": true,
+        "phase_splice": false
+      },
+      "n-gram": 0.96,
+      "ordering": 0.998,
+      "frequency": 0.42800000000000005,
+      "ci": {
+        "n-gram": 0.05977196667334948,
+        "ordering": 0.003920000000000003,
+        "frequency": 0.03790459602739488
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": true,
+        "exotic_vocab": false,
+        "random_padding": true,
+        "phase_splice": true
+      },
+      "n-gram": 0.9480000000000001,
+      "ordering": 0.998,
+      "frequency": 0.42800000000000005,
+      "ci": {
+        "n-gram": 0.08301704885142568,
+        "ordering": 0.003920000000000003,
+        "frequency": 0.03790459602739488
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": true,
+        "exotic_vocab": true,
+        "random_padding": false,
+        "phase_splice": false
+      },
+      "n-gram": 0.15000000000000002,
+      "ordering": 1.0,
+      "frequency": 0.092,
+      "ci": {
+        "n-gram": 0.09193214889253921,
+        "ordering": 0.0,
+        "frequency": 0.04776934581925945
+      },
+      "winner": "ordering"
+    },
+    {
+      "config": {
+        "realistic_benign": true,
+        "exotic_vocab": true,
+        "random_padding": false,
+        "phase_splice": true
+      },
+      "n-gram": 0.138,
+      "ordering": 1.0,
+      "frequency": 0.092,
+      "ci": {
+        "n-gram": 0.08926073268800787,
+        "ordering": 0.0,
+        "frequency": 0.04776934581925945
+      },
+      "winner": "ordering"
+    },
+    {
+      "config": {
+        "realistic_benign": true,
+        "exotic_vocab": true,
+        "random_padding": true,
+        "phase_splice": false
+      },
+      "n-gram": 0.9879999999999999,
+      "ordering": 1.0,
+      "frequency": 0.38,
+      "ci": {
+        "n-gram": 0.019002905041072025,
+        "ordering": 0.0,
+        "frequency": 0.0584724208494911
+      },
+      "winner": "tie"
+    },
+    {
+      "config": {
+        "realistic_benign": true,
+        "exotic_vocab": true,
+        "random_padding": true,
+        "phase_splice": true
+      },
+      "n-gram": 0.974,
+      "ordering": 1.0,
+      "frequency": 0.38,
+      "ci": {
+        "n-gram": 0.041392675680608025,
+        "ordering": 0.0,
+        "frequency": 0.0584724208494911
+      },
+      "winner": "tie"
+    }
+  ],
+  "winner_counts": {
+    "tie": 12,
+    "ordering": 4
+  },
+  "factor_effects": {
+    "realistic_benign": {
+      "n-gram": -0.46175,
+      "ordering": -0.0004999999999999449,
+      "frequency": -0.09250000000000003
+    },
+    "exotic_vocab": {
+      "n-gram": 0.024249999999999994,
+      "ordering": 0.0004999999999999449,
+      "frequency": -0.027500000000000024
+    },
+    "random_padding": {
+      "n-gram": 0.4292499999999999,
+      "ordering": -0.0004999999999999449,
+      "frequency": 0.35950000000000004
+    },
+    "phase_splice": {
+      "n-gram": -0.004749999999999921,
+      "ordering": 0.0,
+      "frequency": 0.0
+    }
+  }
+}
