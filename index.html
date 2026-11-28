@@ -4,21 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Much of the Conclusion Is in the Benchmark? · Research Projects</title>
-<meta name="description" content="Research project: How Much of the Conclusion Is in the Benchmark?">
-<link rel="stylesheet" href="../assets/style.css">
+<meta name="description" content="A mimicry replication, and a factorial over evaluation-protocol choices.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/demo.css">
 </head>
 <body style="--accent:var(--ink-b)">
 <div class="topbar"><div class="topbar-inner">
   <a class="back" href="../">← All projects</a>
   <nav></nav>
 </div></div>
+
 <div class="container hero">
-  <p class="kicker">Project 08</p>
   <h1>How Much of the Conclusion Is in the Benchmark?</h1>
   <p class="lede">A mimicry replication, and a factorial over evaluation-protocol choices.</p>
-  
   <div class="downloads"><a class="dl-btn" href="report.pdf">Full report (PDF)</a><a class="dl-btn" href="architecture.pdf">Architecture diagram (PDF)</a><a class="dl-btn" href="README.md">Raw README (Markdown)</a></div>
-</div><div class="container content"><p>Two strands about measurement. One builds auto-generated access-control exercises and finds that almost all the diagnostic power sits in a quarter of the items. The other holds the detectors fixed and varies only the benchmark, and finds that the benchmark picks the winner.</p>
+</div>
+
+<div class="container">
+  <div id="demo"><div class="boot"><span class="dot"></span><span>Starting
+    Python in your browser &hellip;</span></div></div>
+  <p class="demo-note">Everything above runs locally in this tab, on the
+    project's own <code>experiment.py</code> &mdash; no server, and nothing
+    precomputed. The first visit downloads a Python runtime, so give it a
+    moment.</p>
+
+  <details class="more">
+    <summary>Full write-up, result figures and method</summary>
+    <div class="container content"><p>Two strands about measurement. One builds auto-generated access-control exercises and finds that almost all the diagnostic power sits in a quarter of the items. The other holds the detectors fixed and varies only the benchmark, and finds that the benchmark picks the winner.</p>
 <p><img src="architecture.png" alt="Architecture diagram" loading="lazy"></p>
 <h3 id="1-auto-generated-access-control-exercises">1. Auto-generated access-control exercises</h3>
 <p>UNIX permission reasoning is a classic stumbling block, above all the directory execute bit: you need <code>x</code> on every directory along a path, and students reason only about the file's own mode. Instructors hand-write a handful of exercises, so students run out of practice exactly where they need most.</p>
@@ -46,8 +58,23 @@ python experiment_protocol.py    # the 2^4 benchmark-design factorial</code></pr
 <div class="table-wrap"><table><thead><tr><th>script</th><th>runtime</th><th>outputs</th></tr></thead><tbody><tr><td><code>experiment.py</code></td><td>~40 s</td><td><code>results.json</code>, <code>figure_hids.png</code></td></tr><tr><td><code>experiment_tutor.py</code></td><td>~30 s</td><td><code>results_tutor.json</code>, <code>figure_tutor.png</code></td></tr><tr><td><code>experiment_protocol.py</code></td><td>~3 min</td><td><code>results_protocol.json</code>, <code>figure_protocol.png</code></td></tr></tbody></table></div>
 <p>CPU only, no download.</p>
 <h3 id="full-write-up">Full write-up</h3>
-<p>The complete report, with the full factorial table, the generator's verification procedure and the three benchmark attempts, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_hids.png" alt="Hids" loading="lazy"><figcaption>Hids</figcaption></figure><figure class="fig-card"><img src="figure_protocol.png" alt="Protocol" loading="lazy"><figcaption>Protocol</figcaption></figure><figure class="fig-card"><img src="figure_tutor.png" alt="Tutor" loading="lazy"><figcaption>Tutor</figcaption></figure></div></div><footer><div class="container">
+<p>The complete report, with the full factorial table, the generator's verification procedure and the three benchmark attempts, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_hids.png" alt="Hids" loading="lazy"><figcaption>Hids</figcaption></figure><figure class="fig-card"><img src="figure_protocol.png" alt="Protocol" loading="lazy"><figcaption>Protocol</figcaption></figure><figure class="fig-card"><img src="figure_tutor.png" alt="Tutor" loading="lazy"><figcaption>Tutor</figcaption></figure></div></div>
+  </details>
+</div>
+
+<footer><div class="container">
   Nine research projects &middot; built as static pages from each project's README.
 </div></footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.js"></script>
+<script src="assets/demo.js"></script>
+<script>
+  startDemo({
+    target: "demo",
+    packages: ["numpy", "matplotlib"],
+    files: ["demo_kit.py", "demo_core.py", "experiment.py"],
+    binaries: []
+  });
+</script>
 </body>
 </html>
